@@ -1,0 +1,70 @@
+<mat-card class="mobile-card">
+
+  
+  <div class="timer-header">
+    <span class="time-text">{{ displayTime }}</span>
+
+    <button
+      mat-icon-button
+      color="warn"
+      (click)="toggleFastTimer()">
+      <mat-icon>alarm</mat-icon>
+    </button>
+  </div>
+
+  
+<mat-list class="reminder-list">
+
+  <mat-list-item
+    *ngFor="let r of reminders; trackBy: trackById"
+    class="reminder-item">
+
+    <div class="line" [class.completed]="r.completed">
+      <span class="text">{{ r.text }}</span>
+      <span class="time">{{ convertMinutesToTime(r.timeInMinutes) }}</span>
+    </div>
+
+  </mat-list-item>
+
+  <p *ngIf="reminders.length === 0" class="empty">
+    No reminders added
+  </p>
+
+</mat-list>
+
+
+
+  <div class="bottom-section">
+
+    <mat-form-field appearance="outline" class="full">
+      <mat-label>Reminder text</mat-label>
+      <input matInput [(ngModel)]="reminderText">
+    </mat-form-field>
+
+    <!-- <mat-form-field appearance="outline" class="full">
+      <mat-label>Time (minutes)</mat-label>
+      <input matInput type="number" [(ngModel)]="reminderTime">
+    </mat-form-field> -->
+    <mat-form-field appearance="outline" class="full">
+  <mat-label>Time</mat-label>
+  <input matInput [matTimepicker]="picker" [(ngModel)]="reminderTime">
+  <mat-timepicker-toggle matIconSuffix [for]="picker"/>
+  <mat-timepicker #picker/>
+</mat-form-field>
+
+    <div class="actions">
+      <!-- <button mat-fab color="accent">
+        <mat-icon>schedule</mat-icon>
+      </button> -->
+
+   <button
+  mat-raised-button
+  class="green-button full-width"
+  (click)="addReminder()">
+  Add Reminder
+</button>
+    </div>
+
+  </div>
+
+</mat-card>
